@@ -71,7 +71,7 @@ Link-level topics (the curation, not the author): quantum computing/physics/math
 ## 5. Standouts and overlaps
 
 Standouts (as book material, keep expectations low: the slice contains only blurbs; the full essays would have to be sourced from the separate "A Closer Look" posts):
-1. 123rd... no; strongest: 131st-edition-token-wisdom-week-43: the $600B casino/short-lived chips essay has a clear, falsifiable thesis with numbers; the only piece that could age into either prophecy or error (high value, high risk).
+1. 131st-edition-token-wisdom-week-43: the $600B casino/short-lived chips essay has a clear, falsifiable thesis with numbers; the only piece that could age into either prophecy or error (high value, high risk).
 2. 132nd-edition-token-wisdom-week-44: "The 10% Delusion" (reading of "Attention Is All You Need"; "ghosts, not minds"): distinctive and arguable.
 3. 129th-edition-token-wisdom-week-41: "knowware" third-substrate/three-body-problem framing: the only genuinely coined framework.
 4. 130th-edition-token-wisdom-week-42: survivorship-bias argument about AI safety testing: clear analogy.
@@ -91,8 +91,8 @@ Overlaps/near-duplicates:
 Permissions / third-party material
 - Every edition republishes headlines + paraphrased summaries from third parties (Axios, NYT, WIRED, Quanta, Reuters, Atlantic, etc.) and YouTube video titles/descriptions; the summaries read as auto-paraphrased from the source pages. Not book content without a licence review.
 - Embedded Google NotebookLM podcast ("Deep Dive/Deep Dig") for each edition: AI-generated audio/text from Google; terms/rights unclear.
-- Quotes attributed to others as epigraphs, many rewritten with parody tails: Gibson (w32), Einstein (w38), Bragg (w39), Lange (w40), Feynman (w41), Turing (w42), Nicholas Wright (w43), "Dr. Andreasen" (w45). Several look invented/embellished (e.g. Feynman and Turing lines in w41/w42 read as made-up; Gibson's quote is real). Verify or drop.
-- w26 epigraph: "Technology is nothing. What's important is that you have a faith in people..." (Steve Jobs); w19: "Technology is anything that wasn't around when you were born." (Alan Kay-attributed); w23 "We build our computer systems the way we build our cities..." (Ellen Ullman); w35 "We always overestimate the change..." (Gates). Attributions not given in-file; need sourcing.
+- Quotes attributed to others as epigraphs, many rewritten with parody tails: Gibson (w32), Einstein (w38), Bragg (w39), Lange (w40), Feynman (w41), Turing (w42), Nicholas Wright (w43), "Dr. Andreasen" (w45). The Feynman (w41) and Turing (w42) lines are phrased in contemporary AI/surveillance idiom and may be paraphrase or invention; verify or drop.
+- Unattributed epigraphs (no source given in-file): w19 "Technology is anything that wasn't around when you were born."; w23 "We build our computer systems the way we build our cities..."; w26 "Technology is nothing. What's important is that you have a faith in people..."; w35 "We always overestimate the change that will occur in the next two years...". Need sourcing before reuse.
 - Essay blurb for w39 explicitly credits Brian Potter (Construction Physics), "How Common Is Accidental Invention?", and the ~7% figure (1800-1970).
 - Embedded cheat-sheet downloads (w26 onward) and NotebookLM header lines contain a leftover template "YOUR ARTICLE HERE" (w45).
 
