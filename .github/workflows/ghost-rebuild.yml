@@ -3,7 +3,12 @@ name: Rebuild site from Ghost
 on:
   repository_dispatch:
     types: [ghost-content-updated]
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      allow_removals:
+        description: "Accept far fewer posts or pages than data/ holds (intentional removals only)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
@@ -42,8 +47,11 @@ jobs:
       - uses: browser-actions/setup-chrome@v2
         id: setup-chrome
 
+      # backup.py exits non-zero, writing nothing, when Ghost errors or returns far
+      # less than data/ holds. That fails the job here, so none of the steps below
+      # run. Keep them free of `if: always()`.
       - name: Pull latest content from Ghost
-        run: python3 backup.py
+        run: python3 backup.py ${{ inputs.allow_removals && '--allow-removals' || '' }}
 
       # Cards render and sync BEFORE generate_site.py — data/social_cards.json
       # must already reflect any new post's card when generate_site.py resolves
