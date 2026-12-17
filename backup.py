@@ -2,8 +2,13 @@
 """
 Comprehensive Ghost Blog Backup Script
 Backs up ALL posts, tags, authors, images, and relationships.
+
+Exits non-zero, writing nothing, if any Ghost API fetch fails or returns far
+fewer posts or pages than data/ already holds. After removing content in Ghost
+on purpose, run with --allow-removals.
 """
 
+import argparse
 import json
 import os
 import re
@@ -54,6 +59,15 @@ AUTHOR_IMAGES_DIR = IMAGES_DIR / "authors"
 RELATIONSHIPS_DIR = BACKUP_DIR / "relationships"
 DATA_DIR = BACKUP_DIR / "data"
 
+# A fetch may fall this far below what data/ already holds (ordinary unpublishing
+# or deleting) before it is treated as a broken or empty Ghost.
+MAX_DROP_FRACTION = 0.05
+MIN_DROP_ALLOWED = 2
+
+
+class FetchError(Exception):
+    """A Ghost API request failed or returned something unusable."""
+
 
 def setup_dirs():
     """Create all backup directories."""
@@ -78,13 +92,10 @@ def api_get(endpoint, params=None):
         with urllib.request.urlopen(req, timeout=30) as resp:
             return json.loads(resp.read().decode())
     except urllib.error.HTTPError as e:
-        print(f"  [ERROR] API {endpoint}: HTTP {e.code}")
-        body = e.read().decode() if e.fp else ""
-        print(f"  Response: {body[:200]}")
-        return None
+        body = e.read().decode(errors="replace") if e.fp else ""
+        raise FetchError(f"{endpoint}: HTTP {e.code} {body[:200]}") from e
     except Exception as e:
-        print(f"  [ERROR] API {endpoint}: {e}")
-        return None
+        raise FetchError(f"{endpoint}: {e}") from e
 
 
 def fetch_all_paginated(endpoint, resource_key, params=None):
@@ -93,14 +104,15 @@ def fetch_all_paginated(endpoint, resource_key, params=None):
         params = {}
     all_items = []
     page = 1
+    total = None
 
     while True:
         params["page"] = str(page)
         params["limit"] = "100"
         data = api_get(endpoint, params)
 
-        if not data or resource_key not in data:
-            break
+        if not isinstance(data, dict) or not isinstance(data.get(resource_key), list):
+            raise FetchError(f"{endpoint} page {page}: no '{resource_key}' list in response")
 
         items = data[resource_key]
         if not items:
@@ -109,12 +121,16 @@ def fetch_all_paginated(endpoint, resource_key, params=None):
         all_items.extend(items)
         meta = data.get("meta", {}).get("pagination", {})
         total_pages = meta.get("pages", 1)
+        total = meta.get("total", total)
 
         print(f"  Page {page}/{total_pages} - got {len(items)} {resource_key}")
 
         if page >= total_pages:
             break
         page += 1
+
+    if total is not None and len(all_items) < total:
+        raise FetchError(f"{endpoint}: got {len(all_items)} of {total} {resource_key}")
 
     return all_items
 
@@ -207,22 +223,8 @@ def save_markdown(content, path):
         f.write(content)
 
 
-# ============================================================
-# MAIN BACKUP LOGIC
-# ============================================================
-
-def main():
-    print("=" * 60)
-    print("GHOST BLOG COMPREHENSIVE BACKUP")
-    print(f"Source: {GHOST_URL}")
-    print(f"Date: {datetime.now().isoformat()}")
-    print("=" * 60)
-
-    setup_dirs()
-
-    # ----------------------------------------------------------
-    # 1. FETCH ALL DATA
-    # ----------------------------------------------------------
+def fetch_everything():
+    """Fetch tags, posts, authors and pages. Raises FetchError; writes nothing."""
     print("\n[1/7] Fetching all tags...")
     all_tags = fetch_all_paginated("tags", "tags", {
         "include": "count.posts",
@@ -256,6 +258,61 @@ def main():
         "fields": "id,uuid,title,slug,html,plaintext,feature_image,featured,status,visibility,created_at,updated_at,published_at,custom_excerpt,excerpt,meta_title,meta_description,url"
     })
     print(f"  Total pages: {len(all_pages)}")
+
+    return all_tags, all_posts, all_authors, all_pages
+
+
+def saved_count(path):
+    """Records already saved in a data/ file, or 0 if there is no file yet."""
+    if not path.exists():
+        return 0
+    with open(path, encoding="utf-8") as f:
+        return len(json.load(f))
+
+
+def find_losses(posts, pages):
+    """Describe any resource that came back far smaller than what data/ holds."""
+    losses = []
+    for name, items in (("posts", posts), ("pages", pages)):
+        held = saved_count(DATA_DIR / f"all_{name}.json")
+        allowed = max(MIN_DROP_ALLOWED, int(held * MAX_DROP_FRACTION))
+        if held and (not items or held - len(items) > allowed):
+            losses.append(f"{name}: Ghost returned {len(items)}, data/all_{name}.json holds {held}")
+    return losses
+
+
+# ============================================================
+# MAIN BACKUP LOGIC
+# ============================================================
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description="Back up Ghost content into this repo.")
+    parser.add_argument("--allow-removals", action="store_true",
+                        help="accept far fewer posts or pages than data/ already holds")
+    args = parser.parse_args(argv)
+
+    print("=" * 60)
+    print("GHOST BLOG COMPREHENSIVE BACKUP")
+    print(f"Source: {GHOST_URL}")
+    print(f"Date: {datetime.now().isoformat()}")
+    print("=" * 60)
+
+    try:
+        all_tags, all_posts, all_authors, all_pages = fetch_everything()
+    except FetchError as e:
+        print(f"\n[ABORT] Ghost fetch failed, nothing written: {e}", file=sys.stderr)
+        return 1
+
+    if not args.allow_removals:
+        losses = find_losses(all_posts, all_pages)
+        if losses:
+            print("\n[ABORT] Far less content than expected, nothing written:", file=sys.stderr)
+            for loss in losses:
+                print(f"  {loss}", file=sys.stderr)
+            print("If you removed this content on purpose, run again with --allow-removals.", file=sys.stderr)
+            return 1
+
+    setup_dirs()
 
     # ----------------------------------------------------------
     # 2. SAVE RAW API DATA
