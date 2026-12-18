@@ -1,5 +1,9 @@
 #!/usr/bin/env python3
-"""Build draft contents lists from local Token Wisdom PDFs (read-only).
+"""Build draft contents lists from local Token Wisdom .md and PDF files (read-only).
+
+If a .md and a PDF share a name (the PDF is usually a print of the .md), the .md
+is used and the PDF skipped. Front matter (title, date/published_at) is read
+when present, else the first "# heading".
 
 Usage:
     python3 book/tools/pdf_contents.py PDF_DIR [--out book/contents/pdf] [--match TOKN]
@@ -44,6 +48,20 @@ def read_pdf(path, max_pages=None):
     return text, {}, 0
 
 
+def read_md(path):
+    raw = open(path, encoding="utf-8", errors="replace").read()
+    fm = {}
+    m = re.match(r"---\s*\n(.*?)\n---\s*\n", raw, re.S)
+    if m:
+        for l in m.group(1).splitlines():
+            k, _, v = l.partition(":")
+            if v.strip() and not l.startswith((" ", "-")):
+                fm[k.strip().lower()] = v.strip().strip("\"'")
+        raw = raw[m.end():]
+    h = re.search(r"^#\s+(.+)$", raw, re.M)
+    return raw, fm, (h.group(1).strip() if h else "")
+
+
 def pdf_date(meta):
     m = re.match(r"D:(\d{4})(\d\d)(\d\d)", meta.get("CreationDate", ""))
     return f"{m[1]}-{m[2]}-{m[3]}" if m else ""
@@ -69,8 +87,16 @@ def clean_name(fn):
 
 
 def analyse(path):
-    first, meta, pages = read_pdf(path, max_pages=2)
-    full, _, pages2 = read_pdf(path)
+    if path.lower().endswith(".md"):
+        full, fm, h1 = read_md(path)
+        first, pages2 = full[:3000], 0
+        meta = {"Title": fm.get("title") or h1,
+                "CreationDate": ""}
+        fmdate = (fm.get("published_at") or fm.get("date") or "")[:10]
+    else:
+        first, meta, pages = read_pdf(path, max_pages=2)
+        full, _, pages2 = read_pdf(path)
+        fmdate = ""
     lines = [l.strip() for l in first.splitlines() if l.strip()]
     name = clean_name(path)
     head = " ".join(lines[:12])
@@ -81,7 +107,7 @@ def analyse(path):
     title = meta.get("Title", "").strip() or (lines[0] if lines else "") or name
     if len(title) < 4 or title.lower().startswith("untitled"):
         title = name
-    date = find_date(head) or find_date(full[:3000]) or pdf_date(meta)
+    date = (fmdate if ISO_RE.fullmatch(fmdate) else "") or find_date(head) or find_date(full[:3000]) or pdf_date(meta)
     flags = []
     if not date:
         flags.append("no date")
@@ -91,7 +117,7 @@ def analyse(path):
         "kind": kind, "acl": "yes" if acl else "", "title": title, "filename": os.path.basename(path),
         "edition": ed.group(1) if ed else "", "week": wk.group(1) if wk else "",
         "date": date, "year": date[:4] if date else "unknown",
-        "words": len(full.split()), "pages": pages2 or pages,
+        "words": len(full.split()), "pages": pages2,
         "check": "; ".join(flags),
     }
 
@@ -103,10 +129,12 @@ def main():
     ap.add_argument("--match", nargs="+", default=["TOKN", "acl___"],
                     help="filename substrings to include (default: TOKN acl___)")
     a = ap.parse_args()
-    files = sorted(os.path.join(d, f) for d, _, fs in os.walk(a.pdf_dir)
-                   for f in fs if f.lower().endswith(".pdf") and any(m.lower() in f.lower() for m in a.match))
+    found = [os.path.join(d, f) for d, _, fs in os.walk(a.pdf_dir) for f in fs
+             if f.lower().endswith((".pdf", ".md")) and any(m.lower() in f.lower() for m in a.match)]
+    mds = {os.path.splitext(f)[0] for f in found if f.lower().endswith(".md")}
+    files = sorted(f for f in found if f.lower().endswith(".md") or os.path.splitext(f)[0] not in mds)
     if not files:
-        sys.exit(f"No PDFs matching {a.match} under {a.pdf_dir}")
+        sys.exit(f"No .md/.pdf files matching {a.match} under {a.pdf_dir}")
     rows = []
     for i, f in enumerate(files, 1):
         try:
@@ -125,8 +153,8 @@ def main():
         w.writeheader(); w.writerows(rows)
     for year in sorted({r["year"] for r in rows}):
         Y = [r for r in rows if r["year"] == year]
-        out = [f"# Token Wisdom {year} — contents from local PDFs (draft)\n",
-               "Source: local TOKN PDFs; may differ from the posted versions. "
+        out = [f"# Token Wisdom {year} — contents from local files (draft)\n",
+               "Source: local .md and PDF files; may differ from the posted versions. "
                "Entries marked CHECK need a human look.\n"]
         for label, kind in (("Essays", "essay"), ("Weekly editions", "edition")):
             S = [r for r in Y if r["kind"] == kind]
@@ -141,7 +169,7 @@ def main():
         with open(os.path.join(a.out, f"{year}.md"), "w") as fh:
             fh.write("\n".join(out) + "\n")
     flagged = sum(1 for r in rows if r["check"])
-    print(f"{len(rows)} PDFs; {flagged} flagged CHECK. Wrote {a.out}/")
+    print(f"{len(rows)} files; {flagged} flagged CHECK. Wrote {a.out}/")
 
 
 if __name__ == "__main__":
