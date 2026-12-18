@@ -1,0 +1,1094 @@
+[
+ {
+  "rank": 1,
+  "id": "q01",
+  "text": "You could scan every staircase on Earth in perfect detail, yet your AI will never truly understand falling until it has knees that can bleed.",
+  "note": "A single image doing the argument's work: perfect data vs. a body that can be hurt. The strongest standalone line in the corpus.",
+  "auto_score": 6.0,
+  "auto_signals": [
+   "negation→reframe",
+   "contrast",
+   "universal claim",
+   "own paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-10-delusion",
+   "title": "The 10% Delusion",
+   "date": "2025-10-31",
+   "url": "https://tokenwisdom.org/posts/the-10-delusion",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "knees",
+   "that",
+   "can",
+   "bleed"
+  ]
+ },
+ {
+  "rank": 2,
+  "id": "q02",
+  "text": "The stamp never stops me lying about what happened; it only stops me lying about when I said it.",
+  "note": "Wry, exact, first-person. Turns a technical point (timestamps) into a human one.",
+  "auto_score": 6.2,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "compliance-is-an-evidence-problem",
+   "title": "Compliance Is an Evidence Problem",
+   "date": "2026-06-04",
+   "url": "https://tokenwisdom.org/posts/compliance-is-an-evidence-problem",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "when",
+   "I",
+   "said",
+   "it"
+  ]
+ },
+ {
+  "rank": 3,
+  "id": "q03",
+  "text": "The attention economy went bankrupt spending attention it never owned.",
+  "note": "A complete joke-with-a-sting in one sentence; no context needed.",
+  "auto_score": 4.8,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "we-trained-it-on-human-weaponry",
+   "title": "We Trained It on Human Weaponry",
+   "date": "2026-04-10",
+   "url": "https://tokenwisdom.org/posts/we-trained-it-on-human-weaponry",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "it",
+   "never",
+   "owned"
+  ]
+ },
+ {
+  "rank": 4,
+  "id": "q04",
+  "text": "Being wrong is not a failure of intelligence, it's the only mechanism by which intelligence advances.",
+  "note": "Reframes error as the engine of intelligence. Quotable and shareable beyond AI.",
+  "auto_score": 5.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-cost-of-being-right",
+   "title": "The Cost of Being Right",
+   "date": "2026-05-01",
+   "url": "https://tokenwisdom.org/posts/the-cost-of-being-right",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "the",
+   "only",
+   "mechanism",
+   "by",
+   "which",
+   "intelligence",
+   "advances"
+  ]
+ },
+ {
+  "rank": 5,
+  "id": "q05",
+  "text": "The blank page is not an obstacle to thinking; it is the instrument of thinking.",
+  "note": "Inverts a cliché (blank page = obstacle). Short, concrete, universal to anyone who writes.",
+  "auto_score": 6.0,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "definition-shaped"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "human-in-the-room",
+   "title": "Human-in-the-Room",
+   "date": "2026-05-21",
+   "url": "https://tokenwisdom.org/posts/human-in-the-room",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "the",
+   "instrument",
+   "of",
+   "thinking"
+  ]
+ },
+ {
+  "rank": 6,
+  "id": "q06",
+  "text": "When you put the wrong name on the door, you'll never be able to ask the right questions.",
+  "note": "Brand-central metaphor (the essay's title) stated as a consequence.",
+  "auto_score": 6.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-wrong-name-on-the-door",
+   "title": "The Wrong Name on the Door",
+   "date": "2026-05-07",
+   "url": "https://tokenwisdom.org/posts/the-wrong-name-on-the-door",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "the",
+   "right",
+   "questions"
+  ]
+ },
+ {
+  "rank": 7,
+  "id": "q07",
+  "text": "A default is not a destiny. A default is a description of inertia.",
+  "note": "Two-beat definition: 'A default is not a destiny. A default is a description of inertia.'",
+  "auto_score": 5.3,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped",
+   "punch in long paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "human-in-the-room",
+   "title": "Human-in-the-Room",
+   "date": "2026-05-21",
+   "url": "https://tokenwisdom.org/posts/human-in-the-room",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "a",
+   "description",
+   "of",
+   "inertia"
+  ]
+ },
+ {
+  "rank": 8,
+  "id": "q08",
+  "text": "Here's what Mistral actually proved: OpenAI had a window, not a moat.",
+  "note": "Names the whole argument of the open letter in six words: window, not a moat. (Names a company: owner to confirm.)",
+  "auto_score": 6.3,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "punch in long paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "dear-sam",
+   "title": "Dear Sam,",
+   "date": "2026-02-24",
+   "url": "https://tokenwisdom.org/posts/dear-sam",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "a",
+   "window,",
+   "not",
+   "a",
+   "moat"
+  ]
+ },
+ {
+  "rank": 9,
+  "id": "q09",
+  "text": "Whenever a phenomenon resists our categories long enough, that usually means the categories are wrong, not the phenomenon itself.",
+  "note": "A rule of thumb for anyone stuck on a hard problem. Works outside tech.",
+  "auto_score": 6.9,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "whos-mind-is-it-anyway",
+   "title": "Who's Mind Is It Anyway?",
+   "date": "2026-04-16",
+   "url": "https://tokenwisdom.org/posts/whos-mind-is-it-anyway",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 10,
+  "id": "q10",
+  "text": "The machines just arrived to tell us we never had to be machines.",
+  "note": "Reverses the usual AI-anxiety frame; reads like an aphorism.",
+  "auto_score": 6.0,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "own paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "whos-mind-is-it-anyway",
+   "title": "Who's Mind Is It Anyway?",
+   "date": "2026-04-16",
+   "url": "https://tokenwisdom.org/posts/whos-mind-is-it-anyway",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 11,
+  "id": "q11",
+  "text": "In the end, the virtual tourist sees everything but experiences nothing.",
+  "note": "Tight, visual, pairs 'sees everything' with 'experiences nothing'.",
+  "auto_score": 5.8,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-simulation-trap-how-virtual-tourism-is-killing-real-culture",
+   "title": "The Simulation Trap: How Virtual Tourism Is Killing Real Culture",
+   "date": "2024-08-29",
+   "url": "https://tokenwisdom.org/posts/the-simulation-trap-how-virtual-tourism-is-killing-real-culture",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 12,
+  "id": "q12",
+  "text": "Disorder is not an aberration in the story of the universe. It is the direction of the story.",
+  "note": "Cosmic-scale claim, plain words, ends on a reframe ('the direction of the story').",
+  "auto_score": 4.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-proentropic-weed-manifesto",
+   "title": "The Proentropic Weed Manifesto",
+   "date": "2026-03-20",
+   "url": "https://tokenwisdom.org/posts/the-proentropic-weed-manifesto",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 13,
+  "id": "q13",
+  "text": "Traditional consulting isn't being disrupted—it's being deleted.",
+  "note": "Three-word reframe: disrupted vs. deleted. High punch, no jargon.",
+  "auto_score": 5.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-consulting-industrys-terminal-diagnosis",
+   "title": "The Consulting Industry's Terminal Diagnosis",
+   "date": "2025-04-10",
+   "url": "https://tokenwisdom.org/posts/the-consulting-industrys-terminal-diagnosis",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 14,
+  "id": "q14",
+  "text": "The collapse of institutions comes not with a bang, but with decades of quiet neglect disguised as efficiency.",
+  "note": "Slow-motion collapse image; twists the 'bang/whimper' idiom.",
+  "auto_score": 6.9,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "ai-didnt-break-democracy-we-did-four-decades-ago",
+   "title": "AI Didn't Break Democracy. We Did. Four Decades Ago.",
+   "date": "2026-01-15",
+   "url": "https://tokenwisdom.org/posts/ai-didnt-break-democracy-we-did-four-decades-ago",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 15,
+  "id": "q15",
+  "text": "After watching this system for a year, I'm convinced the amnesia machine isn't broken—it's working perfectly.",
+  "note": "Hooks with a 'year of watching' credibility, lands on the paradox 'not broken, working perfectly'.",
+  "auto_score": 6.6,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-amnesia-machine-2",
+   "title": "The Amnesia Machine",
+   "date": "2025-12-25",
+   "url": "https://tokenwisdom.org/posts/the-amnesia-machine-2",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 16,
+  "id": "q16",
+  "text": "The stamp proves integrity, never truth.",
+  "note": "Seven words; the thesis of the compliance essay.",
+  "auto_score": 4.6,
+  "auto_signals": [
+   "negation→reframe",
+   "universal claim",
+   "punch in long paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "compliance-is-an-evidence-problem",
+   "title": "Compliance Is an Evidence Problem",
+   "date": "2026-06-04",
+   "url": "https://tokenwisdom.org/posts/compliance-is-an-evidence-problem",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 17,
+  "id": "q17",
+  "text": "The industry calls it dark data, and it is a cost center, not a reserve.",
+  "note": "Reclassifies a buzzword (dark data) as a liability, not an asset.",
+  "auto_score": 5.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "data-is-not-the-new-oil",
+   "title": "Data Is Not the New Oil",
+   "date": "2026-05-28",
+   "url": "https://tokenwisdom.org/posts/data-is-not-the-new-oil",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 18,
+  "id": "q18",
+  "text": "There is no spot price of data because there is nothing fungible to price.",
+  "note": "Explains why the 'data is the new oil' analogy fails, in one clean causal sentence.",
+  "auto_score": 5.4,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "punch in long paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "data-is-not-the-new-oil",
+   "title": "Data Is Not the New Oil",
+   "date": "2026-05-28",
+   "url": "https://tokenwisdom.org/posts/data-is-not-the-new-oil",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 19,
+  "id": "q19",
+  "text": "We've been asking how many? instead of what structure?",
+  "note": "The question-swap that defines the 'Khayyam's Triangle' thread (how many? vs. what structure?).",
+  "auto_score": 4.2,
+  "auto_signals": [
+   "tight",
+   "negation→reframe"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-cow-came-last",
+   "title": "The Cow Came Last",
+   "date": "2026-04-02",
+   "url": "https://tokenwisdom.org/posts/the-cow-came-last",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 20,
+  "id": "q20",
+  "text": "Nobody is asking Omar Khayyam's question: what structure is forcing this?",
+  "note": "Brand-adjacent: invokes Omar Khayyam's question. Ties the clip to the publication's identity.",
+  "auto_score": 6.9,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "we-trained-it-on-human-weaponry",
+   "title": "We Trained It on Human Weaponry",
+   "date": "2026-04-10",
+   "url": "https://tokenwisdom.org/posts/we-trained-it-on-human-weaponry",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 21,
+  "id": "q21",
+  "text": "A constitutional constraint is a condition forced by what a system fundamentally is. Not a parameter you choose.",
+  "note": "Plain-English definition of Constitutional Forcing: the core concept of the programme.",
+  "auto_score": 4.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-cow-came-last",
+   "title": "The Cow Came Last",
+   "date": "2026-04-02",
+   "url": "https://tokenwisdom.org/posts/the-cow-came-last",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 22,
+  "id": "q22",
+  "text": "The barrier is not in the way. The barrier is the information.",
+  "note": "Aphoristic inversion: the obstacle is the information.",
+  "auto_score": 4.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-cow-came-last",
+   "title": "The Cow Came Last",
+   "date": "2026-04-02",
+   "url": "https://tokenwisdom.org/posts/the-cow-came-last",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 23,
+  "id": "q23",
+  "text": "Control the digital bedrock, and you silently govern every structure standing on it.",
+  "note": "Infrastructure-power claim in one imperative-feeling line. (Open letter; names no company in the line.)",
+  "auto_score": 4.0,
+  "auto_signals": [
+   "tight",
+   "universal claim",
+   "own paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "dear-dario",
+   "title": "Dear Dario,",
+   "date": "2026-01-27",
+   "url": "https://tokenwisdom.org/posts/dear-dario",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 24,
+  "id": "q24",
+  "text": "The real tragedy isn't losing control—it's that we never had it.",
+  "note": "A gut-punch reversal of the 'losing control' narrative.",
+  "auto_score": 6.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "when-silicon-valleys-children-go-to-war",
+   "title": "When Silicon Valley's Children Go to War",
+   "date": "2025-09-04",
+   "url": "https://tokenwisdom.org/posts/when-silicon-valleys-children-go-to-war",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 25,
+  "id": "q25",
+  "text": "Most who mourned a lost faculty were mourning the scaffolding, not the building. I have no nostalgia for long division.",
+  "note": "Distinguishes scaffolding from the building; second sentence adds a personal, disarming beat.",
+  "auto_score": 5.1,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "human-in-the-room",
+   "title": "Human-in-the-Room",
+   "date": "2026-05-21",
+   "url": "https://tokenwisdom.org/posts/human-in-the-room",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 26,
+  "id": "q26",
+  "text": "Nobody told you the argument was never the point.",
+  "note": "Direct-address hook ('Nobody told you...') that makes viewers keep reading.",
+  "auto_score": 4.8,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-room-was-already-set-before-you-walked-in",
+   "title": "The Room Was Already Set Before You Walked In",
+   "date": "2026-03-12",
+   "url": "https://tokenwisdom.org/posts/the-room-was-already-set-before-you-walked-in",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 27,
+  "id": "q27",
+  "text": "The record matters more than the rescue. The rescue was never on offer.",
+  "note": "Two short sentences; rhythm carries it. 'The rescue was never on offer.'",
+  "auto_score": 5.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "no-heir-no-lesson",
+   "title": "No Heir. No Lesson.",
+   "date": "2026-04-24",
+   "url": "https://tokenwisdom.org/posts/no-heir-no-lesson",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 28,
+  "id": "q28",
+  "text": "The moat wasn't the model. It never was.",
+  "note": "Echoes the 'window not a moat' line; short, declarative.",
+  "auto_score": 4.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "dear-sam",
+   "title": "Dear Sam,",
+   "date": "2026-02-24",
+   "url": "https://tokenwisdom.org/posts/dear-sam",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 29,
+  "id": "q29",
+  "text": "Silicon Valley didn't stumble into amnesia—they architected it as their most profitable product…",
+  "note": "Accusation in one line with a dry 'most profitable product' turn.",
+  "auto_score": 4.9,
+  "auto_signals": [
+   "tight",
+   "contrast",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-amnesia-machine-2",
+   "title": "The Amnesia Machine",
+   "date": "2025-12-25",
+   "url": "https://tokenwisdom.org/posts/the-amnesia-machine-2",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 30,
+  "id": "q30",
+  "text": "Your feed isn't empty; it's full of other content carefully selected to hold your attention elsewhere.",
+  "note": "Concrete image of an algorithmic feed; second clause does the reveal.",
+  "auto_score": 5.0,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-amnesia-machine-2",
+   "title": "The Amnesia Machine",
+   "date": "2025-12-25",
+   "url": "https://tokenwisdom.org/posts/the-amnesia-machine-2",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 31,
+  "id": "q31",
+  "text": "History has a cruel sense of humor about disruption: it always comes from the places power isn't looking.",
+  "note": "Aphorism about disruption with a wry personification.",
+  "auto_score": 6.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "when-twos-company-threes-a-revolution",
+   "title": "When Two's Company, Three's a Revolution",
+   "date": "2025-11-13",
+   "url": "https://tokenwisdom.org/posts/when-twos-company-threes-a-revolution",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 32,
+  "id": "q32",
+  "text": "Change happens all at once, after nothing seemed to happen at all.",
+  "note": "Compact statement of how change actually arrives.",
+  "auto_score": 5.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "economic-uncharted-territory-moving-beyond-obsolete-maps",
+   "title": "Economic Uncharted Territory—Moving Beyond Obsolete Maps",
+   "date": "2025-03-13",
+   "url": "https://tokenwisdom.org/posts/economic-uncharted-territory-moving-beyond-obsolete-maps",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 33,
+  "id": "q33",
+  "text": "Binary computation itself is an engineering decision, not a metaphysical commitment.",
+  "note": "Demotes a 'law of nature' to an engineering choice; precise and quotable.",
+  "auto_score": 5.6,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "punch in long paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "whos-mind-is-it-anyway",
+   "title": "Who's Mind Is It Anyway?",
+   "date": "2026-04-16",
+   "url": "https://tokenwisdom.org/posts/whos-mind-is-it-anyway",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 34,
+  "id": "q34",
+  "text": "The formal proofs are not the mathematics. The formal proofs are scaffolding.",
+  "note": "Pairs well with the proof essay: formal proofs as scaffolding, not mathematics.",
+  "auto_score": 5.3,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped",
+   "punch in long paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-proof-was-never-the-point",
+   "title": "The Proof Was Never the Point",
+   "date": "2026-05-15",
+   "url": "https://tokenwisdom.org/posts/the-proof-was-never-the-point",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 35,
+  "id": "q35",
+  "text": "The back-and-forth between understanding and formalization is not a failure mode of mathematics. It is the mechanism of mathematics.",
+  "note": "Reframes a supposed crisis as the actual mechanism; strong for maths/science audiences.",
+  "auto_score": 4.7,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "definition-shaped"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-proof-was-never-the-point",
+   "title": "The Proof Was Never the Point",
+   "date": "2026-05-15",
+   "url": "https://tokenwisdom.org/posts/the-proof-was-never-the-point",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 36,
+  "id": "q36",
+  "text": "Premium pricing requires scarcity—and knowledge is no longer scarce.",
+  "note": "Plain economic logic applied to AI consulting; works as a LinkedIn pull-quote.",
+  "auto_score": 6.3,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "punch in long paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-consulting-industrys-terminal-diagnosis",
+   "title": "The Consulting Industry's Terminal Diagnosis",
+   "date": "2025-04-10",
+   "url": "https://tokenwisdom.org/posts/the-consulting-industrys-terminal-diagnosis",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 37,
+  "id": "q37",
+  "text": "Entropy isn't a bug — it's the operating system; design with it…",
+  "note": "Pithy manifesto line; ends on an imperative ('design with it').",
+  "auto_score": 6.9,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "own paragraph",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-proentropic-weed-manifesto",
+   "title": "The Proentropic Weed Manifesto",
+   "date": "2026-03-20",
+   "url": "https://tokenwisdom.org/posts/the-proentropic-weed-manifesto",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 38,
+  "id": "q38",
+  "text": "If humans lose this capacity at scale, not as an individual pathology but as a species-level condition, nothing downstream survives.",
+  "note": "High-stakes conditional; the stake is stated without hedging.",
+  "auto_score": 5.8,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "whos-mind-is-it-anyway",
+   "title": "Who's Mind Is It Anyway?",
+   "date": "2026-04-16",
+   "url": "https://tokenwisdom.org/posts/whos-mind-is-it-anyway",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 39,
+  "id": "q39",
+  "text": "The true power isn't in algorithms or safety frameworks but in cooling systems, fiber optic cables, and proprietary chips that will run them all.",
+  "note": "Names the physical layer of AI power (cooling, fibre, chips).",
+  "auto_score": 4.8,
+  "auto_signals": [
+   "negation→reframe",
+   "contrast",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "dear-dario",
+   "title": "Dear Dario,",
+   "date": "2026-01-27",
+   "url": "https://tokenwisdom.org/posts/dear-dario",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 40,
+  "id": "q40",
+  "text": "You've spent years trying to fix yourself to fit into systems that were never built for brains like yours.",
+  "note": "Emotional second-person line for the neurodivergence essay; resonates with its audience.",
+  "auto_score": 6.0,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "own paragraph"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-speed-trap",
+   "title": "The Speed Trap",
+   "date": "2025-12-11",
+   "url": "https://tokenwisdom.org/posts/the-speed-trap",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 41,
+  "id": "q41",
+  "text": "Three centuries of intense mathematical study, and nobody asked Khayyam's question about it.",
+  "note": "Understated historical zinger ('three centuries... nobody asked').",
+  "auto_score": 5.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim",
+   "parallel rhythm"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "the-cow-came-last",
+   "title": "The Cow Came Last",
+   "date": "2026-04-02",
+   "url": "https://tokenwisdom.org/posts/the-cow-came-last",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 42,
+  "id": "q42",
+  "text": "What the whole apparatus produced was paperwork that claimed things. And we all know that a claim is not proof.",
+  "note": "Sets up and lands 'a claim is not proof' in two sentences.",
+  "auto_score": 4.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "compliance-is-an-evidence-problem",
+   "title": "Compliance Is an Evidence Problem",
+   "date": "2026-06-04",
+   "url": "https://tokenwisdom.org/posts/compliance-is-an-evidence-problem",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 43,
+  "id": "q43",
+  "text": "Oil markets are radically transparent. Nobody hides who owns the well.",
+  "note": "Contrast with data markets: transparent oil vs. opaque data. Two plain sentences.",
+  "auto_score": 4.5,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "data-is-not-the-new-oil",
+   "title": "Data Is Not the New Oil",
+   "date": "2026-05-28",
+   "url": "https://tokenwisdom.org/posts/data-is-not-the-new-oil",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 44,
+  "id": "q44",
+  "text": "Something stronger than us reached out and took the thing we would never, ever have surrendered.",
+  "note": "Dramatic, mythic register: something stronger took what we would never have surrendered.",
+  "auto_score": 5.8,
+  "auto_signals": [
+   "tight",
+   "negation→reframe",
+   "contrast",
+   "universal claim"
+  ],
+  "source": {
+   "type": "essay",
+   "slug": "human-in-the-room",
+   "title": "Human-in-the-Room",
+   "date": "2026-05-21",
+   "url": "https://tokenwisdom.org/posts/human-in-the-room",
+   "author": "Khayyam Wakil"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 45,
+  "id": "q45",
+  "text": "the capacity of an individual to participate meaningfully in the shaping of their own mind rather than being a passive site on which shaping occurs.",
+  "note": "Hand-written lexicon definition; a crisp definition of mind-shaping agency.",
+  "auto_score": 4.2,
+  "auto_signals": [
+   "negation→reframe",
+   "contrast",
+   "own paragraph",
+   "stock phrasing",
+   "lexicon definition"
+  ],
+  "source": {
+   "type": "lexicon",
+   "slug": "cognitive-sovereignty",
+   "title": "Cognitive Sovereignty",
+   "date": "2026-04-21",
+   "url": "https://tokenwisdom.org/lexicon/cognitive-sovereignty",
+   "author": "Khayyam Wakil",
+   "term": "Cognitive Sovereignty",
+   "category": "Concepts"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 46,
+  "id": "q46",
+  "text": "identifying and tracking people by how their bodies perturb ambient radio waves — no device, no consent surface. The body itself becomes the captured signal.",
+  "note": "Lexicon definition with a memorable last line ('The body itself becomes the captured signal').",
+  "auto_score": 3.4,
+  "auto_signals": [
+   "contrast",
+   "own paragraph",
+   "lexicon definition"
+  ],
+  "source": {
+   "type": "lexicon",
+   "slug": "wifi-sensing-device-free-localization",
+   "title": "WiFi Sensing (Device-Free Localization)",
+   "date": "2026-05-24",
+   "url": "https://tokenwisdom.org/lexicon/wifi-sensing-device-free-localization",
+   "author": "Khayyam Wakil",
+   "term": "WiFi Sensing (Device-Free Localization)",
+   "category": "Concepts"
+  },
+  "status": "proposed"
+ },
+ {
+  "rank": 47,
+  "id": "q47",
+  "text": "No scientific discovery is named after its original discoverer. Stigler attributed this law to Merton — in a deliberate self-referential demonstration.",
+  "note": "Lexicon definition with a built-in joke: Stigler's law credited to Merton.",
+  "auto_score": 4.4,
+  "auto_signals": [
+   "tight",
+   "contrast",
+   "own paragraph",
+   "lexicon definition"
+  ],
+  "source": {
+   "type": "lexicon",
+   "slug": "stigler-s-law-of-eponymy",
+   "title": "Stigler's Law of Eponymy",
+   "date": "2026-05-11",
+   "url": "https://tokenwisdom.org/lexicon/stigler-s-law-of-eponymy",
+   "author": "Khayyam Wakil",
+   "term": "Stigler's Law of Eponymy",
+   "category": "Technologies"
+  },
+  "status": "proposed",
+  "emphasis": [
+   "deliberate",
+   "self-referential",
+   "demonstration."
+  ]
+ }
+]
