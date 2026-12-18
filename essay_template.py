@@ -28,6 +28,11 @@ import re
 from dataclasses import dataclass, field
 from pathlib import Path
 
+
+def _page_title(bare, suffix):
+    from tw_theme import page_title  # lazy: keeps this module importable on its own
+    return page_title(bare, suffix)
+
 ROOT = Path(__file__).parent
 
 
@@ -454,10 +459,10 @@ def demo_margin_notes(html_str):
         ("The coronal mass ejection is something else",
          '<span class="tw-note tw-note--term"><span class="twn-term">Coronal Mass Ejection</span>'
          '<span class="twn-def">A billion-ton eruption of magnetized plasma from the sun&rsquo;s corona '
-         '&mdash; the slow, heavy sibling of a solar flare, and the part that actually hits the grid.</span>'
+         'the slow, heavy sibling of a solar flare, and the part that actually hits the grid.</span>'
          '<a class="twn-link" href="/lexicon/">In the Lexicon &rarr;</a></span>'),
         ("On March 13, 1989, a geomagnetic storm",
-         '<span class="tw-note">March 13, 1989 &mdash; a sub-Carrington storm collapsed the Hydro-Qu&eacute;bec '
+         '<span class="tw-note">March 13, 1989: a sub-Carrington storm collapsed the Hydro-Qu&eacute;bec '
          'grid in 92 seconds, six million people dark. (NASA/NOAA)</span>'),
         ("A 12% probability per decade",
          '<span class="tw-note tw-note--stat"><span class="twn-num">~12%</span>'
@@ -635,7 +640,7 @@ def render_colophon(*, prefix="", mark_url=None, primary=None, meta=None, tags=N
       <div id="col-ama-panel" class="col-ama-panel" hidden>
         {'<div class="col-ama-panel-bg" style="background-image:url(' + panel_bg + ')"></div>' if panel_bg else ''}
         <div class="col-ama-frost">
-          <p class="col-ama-hint">Type your question below and hit ask — or highlight anything that sparked it first.</p>
+          <p class="col-ama-hint">Type your question below and hit ask, or highlight anything that sparked it first.</p>
           <form class="col-ama-form" action="{post_href}" method="get">
             <input type="text" name="q" placeholder="What do you want to know?" aria-label="Your question">
             <button type="submit">Ask &rarr;</button>
@@ -841,7 +846,7 @@ def render_essay(doc: EssayDoc) -> str:
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{esc(doc.title)} — {esc(doc.brand)}</title>
+<title>{esc(_page_title(doc.title, doc.brand))}</title>
 {canonical}
 {_FONT_LINK}
 <style>{_css(doc.font_dir)}</style>
@@ -870,9 +875,9 @@ def _sample_doc() -> EssayDoc:
         week=13,
         topic="Infrastructure",
         cover_image="../content/images/the-sky-has-been-warning-us-since-1859_feature__ideogram-prompt-new-yorker-cover-illustr_CCxDPWrHTWCD3IyQ2thcNw_wwIrcdfyRmiLefFLP85_0w_sd.jpeg",
-        cover_caption="Sept. 1, 1859 — the operator stays at his key as the line runs hot. Illustration · Token Wisdom",
+        cover_caption="Sept. 1, 1859: the operator stays at his key as the line runs hot. Illustration · Token Wisdom",
         dek=("The sun fired a warning shot in 1859. We had 165 years. We wrote reports, "
-             "introduced legislation, held hearings — and kept building a bigger antenna."),
+             "introduced legislation, held hearings, and kept building a bigger antenna."),
         author="🌶️ @iamkhayyam",
         date="March 26, 2026",
         reading_time="9 min read",

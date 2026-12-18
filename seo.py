@@ -246,8 +246,8 @@ def _write_llms(out: Path, n_posts: int, n_terms: int, recent: list) -> None:
         f"# {SITE_NAME}",
         "",
         f"> {SITE_TAGLINE}. {n_posts:,} published editions and essays since 2013, "
-        f"plus a {n_terms:,}-term Lexicon of the working vocabulary of the field — "
-        "every definition written by a human, not generated.",
+        f"plus a {n_terms:,}-term Lexicon of the working vocabulary of the field. "
+        "Every definition is written by a human.",
         "",
         "Content policy: reference and search use are welcome; training is not. "
         "Cite as Token Wisdom and link the canonical URL. See /robots.txt.",
@@ -286,7 +286,7 @@ def _write_robots(out: Path) -> None:
     # No User-agent group here on purpose. Sitemap is a group-independent
     # directive, and Cloudflare prepends its own "User-agent: *" record —
     # adding a second one just produces a duplicate group for the same agent.
-    out.write_text(f"""# {SITE_NAME} — {SITE_TAGLINE}
+    out.write_text(f"""# {SITE_NAME}: {SITE_TAGLINE}
 # Crawl policy (Content-Signal + AI-crawler blocks) is managed at the edge by
 # Cloudflare AI Crawl Control and prepended above this file's contents:
 # search and reference use are permitted, training is not.

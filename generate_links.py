@@ -231,7 +231,7 @@ def build():
 {TOGGLE_JS}"""
 
     import generate_site as gs
-    html = page("The Stack — Reading Room", body, prefix="../", active="links")
+    html = page("The Stack", body, prefix="../", active="links", suffix="Reading Room")
     (out_dir / "index.html").write_text(gs.localize_images(html, prefix="../"))
     print(f"Wrote {out_dir / 'index.html'}")
     return db

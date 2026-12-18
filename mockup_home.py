@@ -179,7 +179,7 @@ def paired_audio(p):
 def ep_title(ep):
     t = ep.get("title", "") or ""
     t = _re.sub(r"^W\d+\s*•[AB]•\s*", "", t)
-    t = _re.sub(r"^Pearls of Wisdom\s*[-–—]\s*", "", t)
+    t = _re.sub(r"^Pearls of Wisdom\s*[-–—:|]\s*", "", t)
     t = _re.sub(r"🔮.*$", "", t)
     return _re.sub(r"\s*✨\s*$", "", t).strip() or t
 
@@ -522,7 +522,7 @@ def render_masthead():
 </div>
 <header class="mast">
   <div class="mast-inner">
-    <a class="mast-mark" href="index.html" aria-label="Token Wisdom — home"><img src="assets/crystal-ball.svg" alt="" class="tw-orb"></a>
+    <a class="mast-mark" href="index.html" aria-label="Token Wisdom home"><img src="assets/crystal-ball.svg" alt="" class="tw-orb"></a>
     <nav class="mast-nav" id="mast-nav">
       {''.join(f'<a href="{href}">{label}</a>' for _, label, href in tw_theme.NAV)}
       <a class="mast-sub" href="{gs.GHOST_URL}/subscribe">Subscribe</a>
@@ -939,14 +939,13 @@ def _site_colophon():
     )
 
 
-def _doc(title, body):
+def _doc(title, body, suffix="Token Wisdom"):
     """Wrap body markup in the shared homepage shell (head + fonts + CSS)."""
-    bare_title = title.split(" — ")[0] if " — " in title else title
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{e(title)}</title>
-{tw_theme.meta_head(bare_title, url=tw_theme.SITE_ORIGIN + "/")}
+<title>{e(tw_theme.page_title(title, suffix))}</title>
+{tw_theme.meta_head(title, url=tw_theme.SITE_ORIGIN + "/")}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&display=swap" rel="stylesheet">
@@ -976,7 +975,7 @@ def build(out_name="home-v2.html"):
 </div>
 {_site_colophon()}"""
     out = DOCS / out_name
-    out.write_text(_doc("Token Wisdom — The Newsletter of Record for the Future of Now", body))
+    out.write_text(_doc("Token Wisdom", body, suffix="The Newsletter of Record for the Future of Now"))
     return out
 
 
@@ -988,14 +987,14 @@ def build_featured(out_name="featured.html"):
   <section class="block">
     <div class="rule-head"><h2 class="rule-label">Featured</h2>
       <span class="rule-meta">{len(all_featured)} editor&rsquo;s picks</span></div>
-    <p class="lex-intro">Hand-picked pieces worth your time — the essays, letters, and deep dives we keep coming back to. Newest first.</p>
+    <p class="lex-intro">Hand-picked pieces worth your time: the essays, letters, and deep dives we keep coming back to. Newest first.</p>
     <div class="feat-grid">{cards}
     </div>
   </section>
 </main>
 {_site_colophon()}"""
     out = DOCS / out_name
-    out.write_text(_doc("Featured — Token Wisdom", body))
+    out.write_text(_doc("Featured", body))
     return out
 
 

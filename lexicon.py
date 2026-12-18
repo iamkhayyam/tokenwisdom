@@ -433,7 +433,7 @@ def render_index(terms, qkeys, gs, ctx):
 <script>window.LEX_BASE="";window.LEX_ALL={all_data};</script>
 {theme.SEARCH_JS}
 '''
-    return theme.page("The Lexicon — Token Wisdom", body, prefix="../", lex=True, active="lexicon")
+    return theme.page("The Lexicon", body, prefix="../", lex=True, active="lexicon")
 
 
 CONSTELLATION_CSS = r'''
@@ -737,7 +737,7 @@ def render_constellation(terms, gs, ctx):
 <script>window.CONSTELLATION={payload};</script>
 {CONSTELLATION_JS}
 '''
-    return theme.page("The Constellation — The Lexicon", body, prefix="../", lex=True, active="lexicon")
+    return theme.page("The Constellation", body, prefix="../", lex=True, active="lexicon", suffix="The Lexicon")
 
 
 def render_category(c, items, gs, ctx):
@@ -778,7 +778,7 @@ def render_category(c, items, gs, ctx):
 <main class="wrap"><section class="block"><div class="lex-lines" data-paginate>{lines}
 </div></section></main>
 '''
-    return theme.page(f"{c} — The Lexicon", body, prefix="../", lex=True, active="lexicon")
+    return theme.page(c, body, prefix="../", lex=True, active="lexicon", suffix="The Lexicon")
 
 
 def render_term(t, gs, ctx):
@@ -790,7 +790,7 @@ def render_term(t, gs, ctx):
         en = ed.get("edition")
         return f"{en}th Edition" if en else gs.fmt_date_short(ed["date"])
 
-    src_line = (f'<div class="term-def-src">— defined in '
+    src_line = (f'<div class="term-def-src">Defined in '
                 f'{_ed_link(latest, ed_label(latest))}, {gs.fmt_date_short(latest["date"])}</div>')
 
     # combined metrics, computed + stored in the DB (essay_xref.attach)
@@ -870,7 +870,7 @@ def render_term(t, gs, ctx):
         constellation = (f'<div class="term-side-block"><a class="lex-seeall" '
                          f'href="constellation.html#{t["slug"]}">✦ Open in the Constellation&nbsp;&rarr;</a></div>')
 
-    ap_hdr = (f"{ap_count} — {ed_c} defined · {es_c} discussed" if es_c else f"{ed_c} defined")
+    ap_hdr = (f"{ap_count} appearances: {ed_c} defined · {es_c} discussed" if es_c else f"{ed_c} defined")
 
     body = f'''
 <div class="term-wrap">
@@ -896,7 +896,7 @@ def render_term(t, gs, ctx):
   </div>
 </div>
 '''
-    return theme.page(f"{t['name']} — The Lexicon", body, prefix="../", lex=True, active="lexicon")
+    return theme.page(t['name'], body, prefix="../", lex=True, active="lexicon", suffix="The Lexicon")
 
 
 def build(posts, ctx, gs):
