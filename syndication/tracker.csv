@@ -1,0 +1,5 @@
+slug,platform,variation,status,owner_approved,canonical_handling,live_url,date_posted,notes
+data-is-not-the-new-oil,substack,A,draft,no,"footer link only (no canonical field found)",,,drafts/substack_data-is-not-the-new-oil.md
+the-race-that-eats-its-own-rules,medium,D,draft,no,"link back; import-by-URL if verbatim",,,drafts/medium_the-race-that-eats-its-own-rules.md
+the-cost-of-being-right,beehiiv,C,draft,no,"footer link only (no canonical field found)",,,drafts/beehiiv_why-we-stay-wrong-series.md
+the-double-collapse,paper,TWP-01,outline,no,n/a,,,papers/TWP-01_double-collapse_outline.md
