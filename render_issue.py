@@ -205,7 +205,7 @@ def build(issue_path):
     out_dir = DOCS / "issues" / slug
     out_dir.mkdir(parents=True, exist_ok=True)
     # /issues/{slug}/ is two levels deep → prefix "../../"
-    html = page(f"{title} — Token Wisdom", body, prefix="../../", active="")
+    html = page(title, body, prefix="../../", active="")
     (out_dir / "index.html").write_text(html)
     return out_dir / "index.html"
 

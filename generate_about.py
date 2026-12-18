@@ -79,7 +79,7 @@ BODY = """
 
     <p>Welcome to <strong><em>Token Wisdom</em></strong>, your compass in this digital sea. Here, we are the seafarers charting a course through the complexities, navigating the obscure, and unearthing buried treasures of knowledge.</p>
 
-    <p>So grab your spyglass and prepare to embark on a voyage of discovery. For in this sea of constant change, knowledge isn't just power — it's a treasure chest filled to the brim with gold. Let's set sail into the world of Token Wisdom and peer into the crystal ball of knowledge and understanding — it's worth a fortune!</p>
+    <p>So grab your spyglass and prepare to embark on a voyage of discovery. For in this sea of constant change, knowledge is a treasure chest filled to the brim with gold. Let's set sail into the world of Token Wisdom and peer into the crystal ball of knowledge and understanding. It's worth a fortune!</p>
 
     <p><em>X marks the spot.</em></p>
 
@@ -155,7 +155,7 @@ def build():
     out_dir = DOCS / "about"
     out_dir.mkdir(exist_ok=True)
     copy_images()
-    html = page("About — Token Wisdom", BODY, prefix="../")
+    html = page("About", BODY, prefix="../")
     (out_dir / "index.html").write_text(html)
     print(f"Wrote {out_dir / 'index.html'}")
 

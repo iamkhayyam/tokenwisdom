@@ -332,7 +332,7 @@
             method: "POST", body: { kind: "response", body: body, anchor: sel },
           }).then(function (saved) {
             closePop();
-            if (saved.status === "pending") toast("Submitted — pending review");
+            if (saved.status === "pending") toast("Submitted, pending review");
             else { state.responses.push(saved); var r = rangeFromSelector(sel); if (r) wrapRange(r, saved.id, "tw-response"); toast("Response posted"); }
           }).catch(function (e) { toast(e.message); });
           window.getSelection().removeAllRanges();
@@ -351,7 +351,7 @@
       el("p", { class: "tw-kicker", text: "Ask the author" }),
       el("blockquote", { class: "tw-quote", text: "“" + sel.exact.slice(0, 160) + (sel.exact.length > 160 ? "…" : "") + "”" }),
       ta,
-      el("p", { class: "tw-muted", text: "Goes straight to @iamkhayyam — the best questions get answered in Ask Me Anything." }),
+      el("p", { class: "tw-muted", text: "Goes straight to @iamkhayyam. The best questions get answered in Ask Me Anything." }),
       el("div", { class: "tw-row" }, [
         el("span", { class: "tw-spacer" }),
         el("button", { class: "tw-btn tw-ghost", text: "Cancel", onclick: closePop }),
@@ -490,7 +490,7 @@
             api("/posts/" + encodeURIComponent(SLUG) + "/annotations", { method: "POST", body: { kind: "article_response", body: body } })
               .then(function (saved) {
                 ta.value = "";
-                if (saved.status === "pending") toast("Submitted — pending review");
+                if (saved.status === "pending") toast("Submitted, pending review");
                 else { state.articleResponses.push(saved); renderResponses(); toast("Posted"); }
               }).catch(function (e) { toast(e.message); });
           } }),
@@ -498,7 +498,7 @@
       ]));
     } else {
       section.appendChild(el("div", { class: "tw-signedout" }, [
-        el("p", { class: "tw-muted", text: "Join the conversation — sign in to respond." }),
+        el("p", { class: "tw-muted", text: "Join the conversation: sign in to respond." }),
         el("div", { class: "tw-row", style: "justify-content:center;margin-top:10px" }, [
           el("button", { class: "tw-btn", text: "Sign in to respond", onclick: function () { openAuthModal(); } }),
         ]),
@@ -589,7 +589,7 @@
           el("button", { class: "tw-btn", text: "Ask", onclick: function () {
             var body = ta.value.trim(); if (!body) return;
             api("/posts/" + encodeURIComponent(SLUG) + "/annotations", { method: "POST", body: { kind: "question", body: body } })
-              .then(function () { ta.value = ""; toast("Question sent — watch this space."); })
+              .then(function () { ta.value = ""; toast("Question sent. Watch this space."); })
               .catch(function (e) { toast(e.message); });
           } }),
         ]),

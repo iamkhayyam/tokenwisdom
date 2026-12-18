@@ -119,7 +119,7 @@ def render_category_page(c):
     </div>
   </section>
 </main>"""
-    return _page(f"{c} — The Lexicon", body)
+    return _page(f"{c} | The Lexicon", body)
 
 
 LEX_CSS = r"""
@@ -192,7 +192,7 @@ SEARCH_JS = r"""
     var h='<div class="lex-rescount">'+hits.length+' term'+(hits.length!=1?'s':'')+' matching "'+v.replace(/[<>&]/g,'')+'"</div><div class="lex-resgrid">';
     hits.slice(0,240).forEach(function(x){h+='<a class="lex-resitem" href="lexicon/'+x[1]+'.html">'+x[0]+'</a>';});
     h+='</div>';
-    if(hits.length>240) h+='<div class="lex-rescount">+ '+(hits.length-240)+' more — refine your search</div>';
+    if(hits.length>240) h+='<div class="lex-rescount">+ '+(hits.length-240)+' more. Refine your search</div>';
     R.innerHTML=h; R.hidden=false; B.hidden=true;
   });
 })();
@@ -228,7 +228,7 @@ def build(out_name="lexicon-v2.html"):
 <header class="lex-hero">
   <div class="kicker kicker-accent">The Lexicon</div>
   <h1 class="lex-h1">The Lexicon</h1>
-  <p class="lex-lede">The working vocabulary of the future of now — {len(terms):,} terms,
+  <p class="lex-lede">The working vocabulary of the future of now: {len(terms):,} terms,
   defined by hand in <em>The Less You Know</em> across {lex['edition_count']} editions.
   Every definition is the newsletter's own; recurring terms trace how the language of the
   field accumulated, week over week.</p>
@@ -259,7 +259,7 @@ def build(out_name="lexicon-v2.html"):
 {SEARCH_JS}
 """
     out = DOCS / out_name
-    out.write_text(_page("The Lexicon — Token Wisdom", body))
+    out.write_text(_page("The Lexicon | Token Wisdom", body))
     # per-category full-list pages
     for c in CATEGORY_ORDER:
         if by_cat.get(c):

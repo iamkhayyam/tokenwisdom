@@ -109,7 +109,7 @@ def numbered_item(i, item, verb):
     <td style="vertical-align:top;padding:20px 0">
       <a href="{esc(item['url'])}" style="font-family:{SANS};font-weight:bold;font-size:19px;line-height:1.22;color:{INK};display:block;margin-bottom:7px">{esc(item['title'])}</a>
       {note_html}
-      <div style="font-family:{MONO};font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:{ACCENT}">{play}{src} &nbsp;—&nbsp; <a href="{esc(item['url'])}" style="color:{ACCENT}">{verb} →</a></div>
+      <div style="font-family:{MONO};font-size:10.5px;letter-spacing:1.5px;text-transform:uppercase;color:{ACCENT}">{play}{src} &nbsp;·&nbsp; <a href="{esc(item['url'])}" style="color:{ACCENT}">{verb} →</a></div>
     </td>
   </tr>
 </table>"""
@@ -145,7 +145,7 @@ def render_editor_note(note, issue_url):
   <tr><td style="padding:30px 0 28px;border-bottom:1px solid {RULE}">
     <div style="font-family:{MONO};font-size:10px;letter-spacing:2px;text-transform:uppercase;color:{FAINT};padding-bottom:10px">Editor's Note</div>
     <div style="font-family:{SERIF};font-size:17px;line-height:1.6;color:{INK2}">{esc(note)}</div>
-    <div style="padding-top:14px"><a href="{esc(issue_url)}" style="font-family:{MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{ACCENT}">▶ Listen — NotebookLM reads this edition</a></div>
+    <div style="padding-top:14px"><a href="{esc(issue_url)}" style="font-family:{MONO};font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:{ACCENT}">▶ Listen: NotebookLM reads this edition</a></div>
   </td></tr>
 </table>"""
 
@@ -256,12 +256,12 @@ def render_text(issue):
 
     if issue.get("editor_note"):
         L += [HR, "", "EDITOR'S NOTE", "", _w(issue["editor_note"]), "",
-              "Listen — NotebookLM reads this edition:", issue_url, ""]
+              "Listen to the NotebookLM read of this edition:", issue_url, ""]
 
     def rail(title, items, noun):
         if not items:
             return
-        L.extend([HR2, f"{title.upper()} — {len(items)} {noun}", HR2, ""])
+        L.extend([HR2, f"{title.upper()}: {len(items)} {noun}", HR2, ""])
         for i, it in enumerate(items):
             L.append(f"{i + 1:02d}. {it['title']}")
             if it.get("excerpt"):
@@ -287,7 +287,7 @@ def render_text(issue):
 
     terms = issue.get("terms_in_motion", [])
     if terms:
-        L += [HR2, "THE LESS YOU KNOW — The More You Learn", HR2, ""]
+        L += [HR2, "THE LESS YOU KNOW: The More You Learn", HR2, ""]
         groups = {}
         for t in terms:
             groups.setdefault(t.get("category") or "Concepts", []).append(t)
@@ -326,7 +326,7 @@ def build(issue_path):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light">
 <meta name="supported-color-schemes" content="light">
-<title>{esc(no)} — Token Wisdom</title>
+<title>{esc(no)} | Token Wisdom</title>
 {HEAD}
 </head>
 <body style="margin:0;padding:0;background:{BG}">

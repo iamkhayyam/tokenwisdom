@@ -330,7 +330,7 @@
       });
       if (res.posts.length > lim) {
         h += '<div class="tws-more">+ ' + (res.posts.length - lim) + ' more' +
-          (opts.seeAllHref ? ' — <a href="' + opts.seeAllHref + '">see all results →</a>' : '') + '</div>';
+          (opts.seeAllHref ? ' · <a href="' + opts.seeAllHref + '">see all results →</a>' : '') + '</div>';
       }
       h += '</div>';
     }
@@ -340,7 +340,7 @@
         '<p class="tws-empty-hint">Try a single word, or a Lexicon term.</p></div>';
     } else if (!res.full) {
       // Honest about the state: these results are real, just not yet full-text.
-      h += '<div class="tws-status">Searching titles, tags and the Lexicon — full text loading…</div>';
+      h += '<div class="tws-status">Searching titles, tags and the Lexicon. Full text loading…</div>';
     }
     return { html: h, count: n };
   }

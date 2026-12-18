@@ -4,6 +4,18 @@ mockup_home.py + mockup_lexicon.py; edit those then re-extract if needed."""
 import os
 
 SITE_ORIGIN = "https://tokenwisdom.org"
+
+# One separator for every <title>. Pages pass a BARE title plus an optional suffix and call
+# page_title(); nothing downstream splits a title string back apart.
+TITLE_SEP = " | "
+SITE_TITLE = "Token Wisdom"
+
+
+def page_title(bare, suffix=SITE_TITLE):
+    """"Bare | Suffix" for the <title> tag. No suffix, or a suffix equal to the title, returns the bare title."""
+    if not suffix or suffix == bare:
+        return bare
+    return f"{bare}{TITLE_SEP}{suffix}"
 SITE_DESCRIPTION = "The Newsletter of Record for the Future of Now. 100% humanly chosen since 2013."
 OG_DEFAULT_IMAGE = f"{SITE_ORIGIN}/assets/og-default.png"
 X_HANDLE = "@worthafortune"
@@ -12,7 +24,7 @@ X_HANDLE = "@worthafortune"
 def meta_head(title, description=None, prefix="", url=None, image=None, og_type="website"):
     """Favicon set + description + OG/Twitter cards, shared by every head
     generator (head_tag / page / mockup_home). `title` is the bare page title
-    (no '— Token Wisdom' suffix); `prefix` is the page's relative path back to
+    (no ' | Token Wisdom' suffix); `prefix` is the page's relative path back to
     site root ('' | '../' | '/'), used for icon links. og/twitter image and
     url are always absolute. Asset set is rendered by make_brand_assets.py."""
     import html as _h
@@ -407,7 +419,7 @@ SEARCH_JS = r'''
     var h='<div class="lex-rescount">'+hits.length+' term'+(hits.length!=1?'s':'')+' matching "'+v.replace(/[<>&]/g,'')+'"</div><div class="lex-resgrid">';
     hits.slice(0,240).forEach(function(x){h+='<a class="lex-resitem" href="'+(window.LEX_BASE||'')+x[1]+'.html">'+x[0]+'</a>';});
     h+='</div>';
-    if(hits.length>240) h+='<div class="lex-rescount">+ '+(hits.length-240)+' more — refine your search</div>';
+    if(hits.length>240) h+='<div class="lex-rescount">+ '+(hits.length-240)+' more. Refine your search</div>';
     R.innerHTML=h; R.hidden=false; B.hidden=true;
   });
 })();
@@ -693,7 +705,7 @@ def search_overlay(prefix=""):
     <div class="tws-results" id="tws-results" hidden></div>
     <div class="tws-hint" id="tws-hint">
       <b>Search everything</b>
-      Every Lexicon term and the full text of every published edition and essay — indexed locally, no third party involved.
+      Every Lexicon term and the full text of every published edition and essay, indexed locally with no third party involved.
       <div class="tws-seeds">{seeds}</div>
     </div>
     <div class="tws-foot">
@@ -743,7 +755,7 @@ def masthead(prefix="", active=""):
 <header class="site-top">
   <div class="site-top-inner">
     <a class="site-top-back" href="{prefix}index.html" data-back aria-label="Back">&larr;<span>Back</span></a>
-    <a class="site-top-mark" href="{prefix}index.html" aria-label="Token Wisdom — home"><img src="{prefix}assets/crystal-ball.svg" alt="" class="tw-orb"></a>
+    <a class="site-top-mark" href="{prefix}index.html" aria-label="Token Wisdom home"><img src="{prefix}assets/crystal-ball.svg" alt="" class="tw-orb"></a>
     <button class="site-top-toggle" data-nav-toggle aria-label="Open menu" aria-expanded="false" aria-controls="nav-takeover">
       <span class="ham"><span></span><span></span><span></span></span>
       <span class="mtxt">Menu</span>
@@ -840,18 +852,17 @@ PAGINATE_JS = r'''
 
 
 def page(title, body, prefix="", lex=False, active="", extra_js="",
-         description=None, og_url=None, og_image=None):
+         description=None, og_url=None, og_image=None, suffix=SITE_TITLE):
     import html as _h
     css = BASE_CSS + OVERLAY_CSS + PAGINATE_CSS + (LEX_CSS + TERM_CSS if lex else "")
     fonts = ("https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900"
              "&family=Libre+Caslon+Display&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400"
              "&family=DM+Mono:wght@300;400;500&display=swap")
-    bare_title = title.split(" — ")[0] if " — " in title else title
     return f"""<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>{_h.escape(title)}</title>
-{meta_head(bare_title, description=description, prefix=prefix, url=og_url, image=og_image)}
+<title>{_h.escape(page_title(title, suffix))}</title>
+{meta_head(title, description=description, prefix=prefix, url=og_url, image=og_image)}
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="{fonts}" rel="stylesheet">

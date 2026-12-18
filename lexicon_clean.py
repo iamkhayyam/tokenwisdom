@@ -159,15 +159,15 @@ MANUAL_DEFS = {
         "Optical fiber carrying several independent light paths (cores) in a "
         "single strand to multiply transmission capacity.",
     "gamma-beta-oscillations-neuroscience":
-        "Rhythmic electrical oscillations in the brain — gamma (30–100 Hz) and "
-        "beta (13–30 Hz) — associated with attention, awareness, and "
+        "Rhythmic electrical oscillations in the brain, gamma (30–100 Hz) and "
+        "beta (13–30 Hz), associated with attention, awareness, and "
         "consciousness-related states across species.",
     "charles-taylor":
         "Philosopher, author of Sources of the Self; cited on the historicity "
         "of the inward self.",
     "moncrieff-et-al-2022":
         "The umbrella review in Molecular Psychiatry that found no consistent "
-        "evidence of an association between serotonin and depression — the "
+        "evidence of an association between serotonin and depression, the "
         "inflection point for the collapse of the serotonin hypothesis.",
     "four-step-playbook":
         "The dispossession sequence identified in the essay: (1) frame the "
@@ -176,7 +176,7 @@ MANUAL_DEFS = {
         "practitioner appears in the marketing, (4) extract the practitioner "
         "from the equation.",
     "w17-acl-157":
-        "No Heir. No Lesson — the A Closer Look essay that mapped the "
+        "No Heir. No Lesson: the A Closer Look essay that mapped the "
         "compression of three-state inheritance (past/present/future) into "
         "two-state input/output.",
 }

@@ -388,7 +388,7 @@ def render(d):
     <div class="fm-meta fm-meta-r">Compiled {d['now']}</div>
   </div>
   <h1 class="fm-title">The Corpus Report</h1>
-  <p class="fm-sub">A record of the writing — every word, edition, and idea
+  <p class="fm-sub">A record of the writing: every word, edition, and idea
      counted, from {d['span'].split('–')[0]} to today.</p>
   <div class="fm-rule fm-rule-b"></div>
 </header>
@@ -411,7 +411,7 @@ def render(d):
                          value_fmt=lambda v: _n(v))
     vol = spread(
         "01 · Volume", "Word Count",
-        "A record of consumption — what the corpus is made of, and when it arrived.",
+        "A record of consumption: what the corpus is made of, and when it arrived.",
         f'''
   <div class="fg fg-3">
     {cell('AVERAGE ENTRY', _n(d['mean_wc']), 'words', 'ink', 'big')}
@@ -423,7 +423,7 @@ def render(d):
     {stamp_split}
     <div class="fx-foot">Newsletters {pct_nl}% · essays {100 - pct_nl}% of the {_n(d['total_words'])}-word corpus.</div>
   </div>
-  {chart("WORDS PUBLISHED PER MONTH — NEWSLETTERS (ORANGE) vs ESSAYS (TEAL)",
+  {chart("WORDS PUBLISHED PER MONTH: NEWSLETTERS (ORANGE) vs ESSAYS (TEAL)",
          area_chart(d),
          "Each band is words shipped that month; the curves track the publication's two voices.")}''')
 
@@ -433,7 +433,7 @@ def render(d):
     year_rt = [(r["year"][2:], r["rt"]) for r in d["year_rows"]]
     read = spread(
         "02 · Attention", "Read Time",
-        f"At a steady pace the whole corpus is {hrs:.0f} hours — a work-week of reading. "
+        f"At a steady pace the whole corpus is {hrs:.0f} hours, a work-week of reading. "
         "Most single entries ask for far less.",
         f'''
   <div class="fg fg-3">
@@ -453,7 +453,7 @@ def render(d):
     conc = spread(
         "03 · Density", "The Lexicon",
         "The corpus distilled. Every edition mints vocabulary; the rate of coinage "
-        "marks when the field — and the writing — accelerated.",
+        "marks when the field, and the writing, accelerated.",
         f'''
   <div class="fg fg-4">
     {cell('TERMS DEFINED', _n(d['n_terms']), f"from {d['ed_count']} editions", 'gold', 'big')}
@@ -467,7 +467,7 @@ def render(d):
       {cat_rank}
     </div>
     {chart("NEW TERMS FIRST DEFINED, BY QUARTER", columns(coin_data, w=520, color="var(--gold)"),
-           "Each column counts terms making their first appearance — the corpus's rate of new ideas.")}
+           "Each column counts terms making their first appearance: the corpus's rate of new ideas.")}
   </div>''')
 
     # ---- §04 Interconnectedness ----
@@ -476,7 +476,7 @@ def render(d):
     pct_multi = round(d["multi"] / d["n_terms"] * 100)
     inter = spread(
         "04 · The Graph", "Interconnectedness",
-        "Ideas don't live in one edition. Terms recur, binding issues into a web — "
+        "Ideas don't live in one edition. Terms recur, binding issues into a web, "
         "and a curated trail of outside reading anchors it to the wider world.",
         f'''
   <div class="fg fg-4">
@@ -498,7 +498,7 @@ def render(d):
     style = spread(
         "05 · Evolution", "Progress in Style",
         "Measured year over year within this window, the prose tightened even as the "
-        "ideas thickened — leaner sentences carrying a denser, richer vocabulary.",
+        "ideas thickened, with leaner sentences carrying a denser, richer vocabulary.",
         f'''
   <div class="fg fg-c3">
     {chart("AVG SENTENCE LENGTH · words", line_mini(sr, 'asl', w=320, color="var(--ink)", fmt="{:.0f}"))}
@@ -507,7 +507,7 @@ def render(d):
   </div>
   <p class="fs-caption">Across {first['year']}–{last['year']} the average sentence tightened
      from {first['asl']:.0f} to {last['asl']:.0f} words, while vocabulary richness climbed
-     from {first['ttr']:.0f}% toward a high of {peak_ttr:.0f}% — leaner prose carrying denser
+     from {first['ttr']:.0f}% toward a high of {peak_ttr:.0f}%, with leaner prose carrying denser
      ideas. Richness is measured on length-normalised 1,000-word windows, comparable across
      years of very different size.</p>''')
 
@@ -519,7 +519,7 @@ def render(d):
      the plain-text body of each post; reading time is Ghost's own estimate. Lexicon figures
      cover {_n(d['n_terms'])} terms harvested from every edition's <em>“The Less You Know”</em>
      across {d['ed_count']} editions. The link graph counts {_n(d['n_links'])} curated outbound
-     references logged over {d['link_weeks']} weeks. Set in the Token Wisdom house style —
+     references logged over {d['link_weeks']} weeks. Set in the Token Wisdom house style:
      Libre Caslon numerals on warm paper, with the burnt-orange accent. Compiled {d['now']}.</p>
 </section>'''
 
