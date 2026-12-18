@@ -400,9 +400,43 @@ TAG_DESCRIPTIONS = {
 # DATA
 # ============================================================
 
+VOICE_DIR = DATA_DIR / "voice_overrides"
+
+
+def apply_voice_overrides(posts):
+    """Apply per-post text edits from data/voice_overrides/<slug>.json.
+
+    CI re-pulls data/all_posts.json from Ghost on every publish, so edits made here
+    must be re-applied on every build. Each override stores the SHA-1 of the Ghost text
+    it was written against; a field is applied only while Ghost still serves that exact
+    text. If the post was edited in Ghost since, the Ghost version wins and a warning is
+    printed, so a stale override can never overwrite newer writing.
+    """
+    import hashlib
+    if not VOICE_DIR.is_dir():
+        return posts
+    by_slug = {p.get("slug"): p for p in posts}
+    applied = stale = 0
+    for f in sorted(VOICE_DIR.glob("*.json")):
+        ov = json.loads(f.read_text(encoding="utf-8"))
+        post = by_slug.get(ov.get("slug"))
+        if post is None:
+            continue
+        for field, new in ov.get("fields", {}).items():
+            cur = post.get(field) or ""
+            if hashlib.sha1(cur.encode("utf-8")).hexdigest() == ov["base_sha1"].get(field):
+                post[field] = new
+                applied += 1
+            else:
+                stale += 1
+                print(f"  [WARN] voice override skipped (Ghost text changed): {ov['slug']}.{field}")
+    print(f"  voice overrides: {applied} fields applied, {stale} stale skipped")
+    return posts
+
+
 def load_data():
     with open(DATA_DIR / "all_posts.json") as f:
-        posts = json.load(f)
+        posts = apply_voice_overrides(json.load(f))
     with open(DATA_DIR / "all_tags.json") as f:
         tags = json.load(f)
     with open(DATA_DIR / "all_authors.json") as f:
@@ -3109,7 +3143,7 @@ def render_essay_post(post, prev_post, next_post, posts_count, tags_count,
 
     deck = ""
     custom = post.get("custom_excerpt") or post.get("excerpt") or ""
-    custom = re.sub(r"^\s*W\d{1,2}\s*[-–—]\s*", "", custom)  # drop "W13 -" (now in the kicker)
+    custom = re.sub(r"^\s*W\d{1,2}\s*[-:.\u2013\u2014]\s*", "", custom)  # drop "W13 -", "W14." or "W20:" (now in the kicker)
     if custom:
         deck = f'<p class="essay-deck">{esc(custom.strip())}</p>'
 
